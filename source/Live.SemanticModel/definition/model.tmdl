@@ -1,0 +1,7 @@
+model Model
+	culture: zh-CN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: zh-CN
+
+ref table 牛来周期行情
+ref table 全市场快照

@@ -1,0 +1,43 @@
+table 全市场快照
+
+	measure 证券数 = DISTINCTCOUNT('全市场快照'[代码])
+
+	column 采集日
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 采集日
+
+	column 板块
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 板块
+
+	column 代码
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 代码
+
+	column 证券
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 证券
+
+	column 价格
+		dataType: double
+		summarizeBy: none
+		sourceColumn: 价格
+
+	column 当日涨跌幅
+		dataType: double
+		summarizeBy: none
+		sourceColumn: 当日涨跌幅
+		formatString: 0.00%
+
+	column 成交额
+		dataType: double
+		summarizeBy: none
+		sourceColumn: 成交额
+
+	partition 全市场快照 = m
+		mode: import
+		source = let s=Csv.Document(File.Contents("C:/Users/Lenovo/niulai-da-pack/live-market/全市场快照.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]), h=Table.PromoteHeaders(s), t=Table.TransformColumnTypes(h,{{"采集日",type text},{"板块",type text},{"代码",type text},{"证券",type text},{"价格",type number},{"当日涨跌幅",type number},{"成交额",type number}},"en-US") in t

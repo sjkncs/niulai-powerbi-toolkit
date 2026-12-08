@@ -1,0 +1,59 @@
+table 牛来周期行情
+
+	measure 样本平均涨跌幅 = AVERAGE('牛来周期行情'[区间涨跌幅])
+		formatString: 0.00%
+
+	column 板块
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 板块
+
+	column 证券
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 证券
+
+	column 代码
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 代码
+
+	column 频率
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 频率
+
+	column 周期
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 周期
+
+	column 首日
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 首日
+
+	column 截至
+		dataType: string
+		summarizeBy: none
+		sourceColumn: 截至
+
+	column 交易天数
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: 交易天数
+
+	column 期末收盘
+		dataType: double
+		summarizeBy: none
+		sourceColumn: 期末收盘
+
+	column 区间涨跌幅
+		dataType: double
+		summarizeBy: none
+		sourceColumn: 区间涨跌幅
+		formatString: 0.00%
+
+	partition 牛来周期行情 = m
+		mode: import
+		source = let s=Csv.Document(File.Contents("C:/Users/Lenovo/niulai-da-pack/live-market/周期行情.csv"),[Delimiter=",",Encoding=65001,QuoteStyle=QuoteStyle.Csv]), h=Table.PromoteHeaders(s), t=Table.TransformColumnTypes(h,{{"板块",type text},{"证券",type text},{"代码",type text},{"频率",type text},{"周期",type text},{"首日",type text},{"截至",type text},{"交易天数",Int64.Type},{"期末收盘",type number},{"区间涨跌幅",type number}},"en-US") in t

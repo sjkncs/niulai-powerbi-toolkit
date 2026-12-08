@@ -1,0 +1,9 @@
+/local/
+/.pbi/
+**/.pbi/
+__pycache__/
+*.pbix
+*.zip
+*.csv
+.env*
+*.abf
