@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "chart2",
+  "position": {
+    "x": 20,
+    "y": 330,
+    "z": 3,
+    "height": 350,
+    "width": 610
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "全市场快照"
+                    }
+                  },
+                  "Property": "采集日"
+                }
+              },
+              "queryRef": "全市场快照.采集日",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "全市场快照"
+                    }
+                  },
+                  "Property": "成交额亿元"
+                }
+              },
+              "queryRef": "全市场快照.成交额亿元"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'采集日 · 成交额亿元'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

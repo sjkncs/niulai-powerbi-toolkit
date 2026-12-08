@@ -37,7 +37,7 @@ def csv_out(path, fields, records):
         staged.unlink()
 
 
-def sync(fetch):
+def sync(fetch, snapshot_only=False):
     legacy = Path.home() / "Desktop/牛来模板预览"
     initial = json.loads((legacy / "牛来逐证券快照.json").read_text(encoding="utf-8-sig"))
     first = archive / (initial["fetched_at"][:10]+".json")
@@ -62,7 +62,7 @@ def sync(fetch):
         stamp = api.now_shanghai().isoformat()
         write(archive/(stamp[:10]+".json"),{"fetched_at":stamp,"rows":[{k:r.get(k) for k in initial["rows"][0]} for r in rows]})
         errors=[]
-        for existing in sorted(history.glob("*.json")):
+        for existing in ([] if snapshot_only else sorted(history.glob("*.json"))):
             try:
                 series=get("/api/kline?code="+existing.stem)
                 old=json.loads(existing.read_text(encoding="utf-8"))
@@ -77,7 +77,8 @@ def sync(fetch):
             except Exception as exc:
                 errors.append((existing.stem,type(exc).__name__))
             time.sleep(0.7)
-        write(store/"history-status.json",{"updated":stamp,"errors":errors})
+        if not snapshot_only:
+            write(store/"history-status.json",{"updated":stamp,"errors":errors})
     profiles={}
     market=[]
     for path in sorted(archive.glob("*.json")):
@@ -86,6 +87,8 @@ def sync(fetch):
             profiles[r["c"]]=r
             market.append([snap["fetched_at"][:10],r["boardZh"],r["c"],r["n"],r.get("price"),r.get("pct")/100 if r.get("pct") is not None else None,r.get("amt")])
     csv_out(store/"全市场快照.csv",["采集日","板块","代码","证券","价格","当日涨跌幅","成交额"],market)
+    if snapshot_only:
+        return {"market_rows": len(market), "snapshot_time": stamp}
     records=[]
     for path in sorted(history.glob("*.json")):
         profile=profiles[path.stem]
@@ -110,9 +113,9 @@ def sync(fetch):
 if __name__=="__main__":
     import traceback
     try:
-        result = sync("--fetch" in sys.argv)
+        result = sync("--fetch" in sys.argv, snapshot_only="--snapshot-only" in sys.argv)
     except Exception:
-        write(store/"last-run.json", {"finished": api.now_shanghai().isoformat(),
+        write(store/("intraday-status.json" if "--snapshot-only" in sys.argv else "last-run.json"), {"finished": api.now_shanghai().isoformat(),
                                       "error": traceback.format_exc()})
         raise
-    write(store/"last-run.json", {"finished": api.now_shanghai().isoformat(), **result})
+    write(store/("intraday-status.json" if "--snapshot-only" in sys.argv else "last-run.json"), {"finished": api.now_shanghai().isoformat(), **result})

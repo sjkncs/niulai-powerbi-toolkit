@@ -2,6 +2,15 @@ table 全市场快照
 
 	measure 证券数 = DISTINCTCOUNT('全市场快照'[代码])
 
+	measure 成交额亿元 = VAR d = MAX('全市场快照'[采集日]) RETURN CALCULATE(SUM('全市场快照'[成交额])/100000000,'全市场快照'[采集日]=d)
+		formatString: #,0.00
+
+	measure 平均涨跌幅 = VAR d = MAX('全市场快照'[采集日]) RETURN CALCULATE(AVERAGE('全市场快照'[当日涨跌幅]),'全市场快照'[采集日]=d)
+		formatString: 0.00%
+
+	measure 上涨家数 = VAR d = MAX('全市场快照'[采集日]) RETURN CALCULATE(CALCULATE(DISTINCTCOUNT('全市场快照'[代码]),'全市场快照'[当日涨跌幅]>0),'全市场快照'[采集日]=d)
+		formatString: #,0
+
 	column 采集日
 		dataType: string
 		summarizeBy: none

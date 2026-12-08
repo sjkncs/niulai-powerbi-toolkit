@@ -1,6 +1,10 @@
 # 牛来 Power BI 行情与模板
 
-`source/` 提供 5 页行情报表的可编辑 PBIP、PBIR 和 TMDL，包括全市场快照及周、月、季度、年行情。打开 `source/牛来行情同步.pbip`。在其他电脑使用时，将 `source/Live.SemanticModel/definition/tables` 中两个 `File.Contents` 路径改为本机数据目录。
+`source/` 提供 8 页可编辑行情报表。前三页是市场份额、板块对比和行情趋势，后面是全市场快照及周、月、季度、年行情。打开 `source/牛来行情同步.pbip`。在其他电脑使用时，将 `source/Live.SemanticModel/definition/tables` 中两个 `File.Contents` 路径改为本机数据目录。
+
+本机 41 页完整版包含第三方模板。重建下方 38 页项目时，将输出目录设为仓库下的 `local/完整版`，再运行 `py -3 scripts/add_market_overviews.py` 添加三张行情看板。
+
+盘中运行 `py -3 scripts/niulai_sync_data.py --fetch --snapshot-only` 更新当日全市场快照。现有部署在工作日 09:30–11:30、13:00–15:00 每五分钟采集一次，15:15 运行 `--fetch` 补齐周期行情。打开的报表由本机刷新任务读取 CSV。
 
 完整排版保留原有 37 页并增加全市场快照。已有完整 PBIX 和模型导出时，可以在本地生成可编辑项目：
 

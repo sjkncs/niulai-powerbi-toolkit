@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "chart0",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 3,
+    "height": 290,
+    "width": 610
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "全市场快照"
+                    }
+                  },
+                  "Property": "板块"
+                }
+              },
+              "queryRef": "全市场快照.板块",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "全市场快照"
+                    }
+                  },
+                  "Property": "上涨家数"
+                }
+              },
+              "queryRef": "全市场快照.上涨家数"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'板块 · 上涨家数'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
